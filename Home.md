@@ -1,0 +1,1 @@
+Welcome to the techjournal265 wiki! Here you will find tech journal entries for the labs completed in the SYS-265 course, with each lab having its own respective page. This will be a work in progress until early May 2022.
