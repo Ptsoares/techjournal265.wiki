@@ -1,11 +1,23 @@
 # Lab Summary 
 The goal of this lab is to build a routed network of virtual machines which will act as the foundation for all of the work done in SYS-265. This will pull on many of the skills built in previous courses, and provide an opportunity for review.
 # Useful Commands and Instructions 
-
+The vast majority of lab content traces back to the SYS-255 work, so there will be a link to that tech journal. Below the link in the troubleshooting section, there are a few specific instructions which are helpful regarding the successful completion of the lab that I could not find within the previous lab work. In the SYS-255 journal, it is most helpful to reference the initial firewall and workstation setup ([Lab01](https://github.com/Ptsoares/techjournalSYS255/wiki/Lab01:-Virtual-Firewall-and-Windows-10-Configuration)), Active Directory ([Lab02](https://github.com/Ptsoares/techjournalSYS255/wiki/Lab02:-ADDS-(Active-Directory-Domain-Services))), and remote administrator tools ([Lab08](https://github.com/Ptsoares/techjournalSYS255/wiki/Lab08:-Server-Core---Remote-Administrative-Tools)). The aforementioned lab documentation provided the bulk of the setup necessary to complete this lab.
+ 
+Here is the link to the tech journal as a whole: [techjournalSYS255 wiki](https://github.com/Ptsoares/techjournalSYS255/wiki)
 # Problems and Troubleshooting 
+While working on this lab, there were two stuck points. When virtual networking the firewall, I did not see a second network adapter. To troubleshoot this, I added a new network adapter, and waited for the adapter to auto generate a MAC address before using it for the LAN, as I had already set the original adapter to the WAN. Once I did this, the rest of the firewall setup went smoothly. 
 
+My second holdup occurred at the very end of the lab while working on the fifth deliverable- enumerating all of the ptr records. In this case, I initially had the zone name set to "parker.local", and I knew I had to change `-RRType A` to `-RRType Ptr`. This was throwing an error, so I wasn't sure initially why I wasn't getting the result I wanted. I viewed the Microsoft documentation to see if I could find an answer, to no avail. From there I discussed the concept with Joe (peer, not professor), and he recommended that I consider why the zone name would be incorrect. The logic for A records refers to the domain (parker.local), whereas the ptr records are in a **reverse lookup zone**. What this meant is that the syntax for specifying the reverse lookup zone would not have the domain name, but reverse lookup zone syntax, `5.0.10in-addr.arpa`. Once this was used after the `-ZoneName` switch, the issue was resolved.
 # Tech Journal Questions 
 Three researched terms:
-1. 
-2. 
-3. 
+1. Enumeration (Term from Lab00)  
+
+According to the infosec institute, enumeration is when "an active connection to the target hosts" is made ([infosec institute](https://resources.infosecinstitute.com/topic/what-is-enumeration/)). This connection gathers information, in this specific context it was the ptr records on the DC (so it is considered DNS enumeration). The infosec institute describes DNS enumeration as the following: "DNS enumeration is possible by sending zone transfer requests to the DNS primary server..."
+
+2. Distributed Computing (Term from lecture) 
+ 
+According to IBM, distributed computing can be summarized as a network which acts as a single computer. This is a desirable system architecture due to the scalability and reliability of systems- having multiple devices with the same service makes it far easier to keep a service up, and since multiple OSs can be used, there is even more insurance that a service will stay up. Reference: [IBM Documentation](https://www.ibm.com/docs/en/txseries/8.2?topic=overview-what-is-distributed-computing)
+
+3. DevOps (Term from lecture)
+
+DevOps, or development operations, is the collaboration of technical and tech-related roles to further enhance the online world. A large part of DevOps is the application lifecycle, which is made up of four major components- Plan, Develop, Deliver, Operate. ([Microsoft Azure](https://azure.microsoft.com/en-us/overview/what-is-devops/#devops-overview)) This cycle is described as being highly interconnected, and the premise of the work is a collaborative mindset which fosters "Continuous improvement" as well as "workflow", and "security and compliance". ([Microsoft Azure](https://azure.microsoft.com/en-us/overview/what-is-devops/#devops-overview))
