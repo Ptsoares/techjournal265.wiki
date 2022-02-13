@@ -81,10 +81,35 @@ This command will pull the image, app, and dependencies for a python web applica
  
 `docker ps` will list the running processes in Docker. 
  
-**Note the internet facing ports being utilized by Docker on the host machine, they need to be allowed through the firewall using the firewalld function.**
+**Note the internet facing ports being utilized by Docker on the host machine, they need to be allowed through the firewall using the firewalld function.** 
+ 
+## Setting up WordPress in an isolated environment built with Docker containers: 
 
+Make a directory on your Ubuntu machine (I titled mine "WordPress" for simplicity of navigation): `mkdir wordpress` 
+
+`cd` into the directory, and create a the config file: `vi docker-compose.yml`
+
+Use the image below as a reference for creating the config file-- be very mindful of the spacing, and omit the quotation marks surrounding the version number when writing the file.
+
+![capture3-02-13-2022](https://user-images.githubusercontent.com/71037439/153772492-1f1ab0f0-1eb5-44fa-a60c-7880dd785086.png)
+
+After you've saved and quit out of the file, run `docker-compose up -d` to run docker-compose in detached mode, which pulls the necessary docker images and starts the WordPress and database containers. 
+ 
+Pay attention after running this command, there may be some syntax errors associated with the config created just before-- address the issues and try running the command again, if needed. 
+ 
+## Bringing up WordPress in a browser: 
+ 
+As specified in the config file, you will find WordPress running on port 8000. In my case, I browse to **docker01-parker:8000**.
+ 
+If the site doesn't work immediately, be patient while the containers are initialized. Try again a couple minutes later. 
+ 
+You should see a window to select language once you browse to the address, and then a welcome page to configure the site with a title and a account. After the fields are filled out, you can select "Install WordPress" and then you will have your site up and running.
+ 
 # Problems and Troubleshooting 
-The primary issue I faced when working on this lab was installing Docker Compose onto my Ubuntu machine-- when I tried to install Docker Compose (based off of the most recent supported version, in this case 2.2.3) it would not register that I had actually installed anything. I did some research on the error, and eventually found that version 2.0 and above has some different compatibility requirements. In response, I tried installing the version provided in the tutorial, as opposed to the one posted on git hub, and that worked properly. Another way around this would have been to change the configuration so that it supported the newer versions, however it appeared that there were still some issues that were being worked out, so I kept it at an earlier version.
+The primary issue I faced when working on this lab was installing Docker Compose onto my Ubuntu machine-- when I tried to install Docker Compose (based off of the most recent supported version, in this case 2.2.3) it would not register that I had actually installed anything. I did some research on the error, and eventually found that version 2.0 and above has some different compatibility requirements. In response, I tried installing the version provided in the tutorial, as opposed to the one posted on git hub, and that worked properly. Another way around this would have been to change the configuration so that it supported the newer versions, however it appeared that there were still some issues that were being worked out, so I kept it at an earlier version. 
+ 
+I experienced a couple of hiccups when writing the .yml file for WordPress, however, by paying close attention to the errors that were thrown, I was able to fix the syntax errors and get the file to work properly. 
+
 # Tech Journal Questions 
 ## Differences in network setup and adding a sudo user in Ubuntu versus CentOS
 As is shown in the helpful commands section, Ubuntu doesn't use `nmtui` for configuration, and rather uses netplan for configuration. The hostname is setup simply with the `hostname` or `hostnamectl` command. Adding a sudo user in the Ubuntu distro involves using the `usermod -aG sudo username` command, similarly (although not exactly the same) to CentOS.
