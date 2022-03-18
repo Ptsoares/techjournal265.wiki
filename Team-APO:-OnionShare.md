@@ -133,4 +133,7 @@ Setting up with a service
 
  https://unix.stackexchange.com/questions/222944/mount-with-sshfs-and-write-file-permissions   
 
-https://docs.rackspace.com/support/how-to/add-a-linux-user-with-document-root-permissions/  
+https://docs.rackspace.com/support/how-to/add-a-linux-user-with-document-root-permissions/   
+  
+## Reflection:
+This group project with Abijah and Oliver went very well-- it was a learning experience that instigated multiple growth opportunities and demonstrated persistence and flexibility. The three of us all put extensive time into this project and met on multiple occasions to synthesize and troubleshoot Ceph and OnionShare. One of the difficulties in this project was how long we waited to shift our focus from Ceph to OnionShare, as we spent an extensive amount of time troubleshooting and researching Ceph-Ansible. There were a few communication gaps, and someone (who will remain nameless) did work without communicating their intent to do so outside of the group collaboration window. Overall, I was happy with the end result of the project, and there was a lot to be learned both from the struggles of setting up Ceph-Ansible, and the success from customizing OnionShare.
